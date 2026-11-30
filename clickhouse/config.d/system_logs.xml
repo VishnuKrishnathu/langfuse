@@ -1,0 +1,42 @@
+<clickhouse>
+    
+    <logger>
+        <level>warning</level>
+        <size>100M</size>
+        <count>5</count>
+    </logger>
+    
+    <asynchronous_metric_log>
+        <ttl>event_date + INTERVAL 3 DAY DELETE</ttl>
+    </asynchronous_metric_log>
+    <!-- sample every 60s instead of every 1s (server-level setting) -->
+    <asynchronous_metrics_update_period_s>60</asynchronous_metrics_update_period_s>
+
+    <opentelemetry_span_log remove="1"/>
+    <trace_log remove="1"/>
+    <text_log remove="1"/>
+    <background_schedule_pool_log remove="1"/>
+
+    <processors_profile_log>
+        <ttl>event_date + INTERVAL 3 DAY DELETE</ttl>
+    </processors_profile_log>
+
+    <metric_log>
+        <collect_interval_milliseconds>10000</collect_interval_milliseconds>
+        <ttl>event_date + INTERVAL 7 DAY DELETE</ttl>
+    </metric_log>
+    <query_log>
+        <ttl>event_date + INTERVAL 10 DAY DELETE</ttl>
+    </query_log>
+    <part_log>
+        <ttl>event_date + INTERVAL 7 DAY DELETE</ttl>
+    </part_log>
+
+    <query_views_log>
+        <ttl>event_date + INTERVAL 3 DAY DELETE</ttl>
+    </query_views_log>
+    
+    <query_metric_log>
+        <ttl>event_date + INTERVAL 3 DAY DELETE</ttl>
+    </query_metric_log>
+</clickhouse>
